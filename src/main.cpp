@@ -13,9 +13,9 @@ float temperatura_agua = 0.0f;  // Sonda sumergible DS18B20 (°C, rango óptimo:
 float ph_agua = 0.0f;           // Sonda de pH PHE-45P (escala 0-14, rango óptimo: 6.5 - 8.5)
 float humedad_interna = 0.0f;   // Sensor interior gabinete ESP32 (% HR, rango seguro: < 70.0% HR)
 
-// Control de Temporización No Bloqueante (Simulación a 1 segundo / 1 Hz)
-const unsigned long INTERVALO_SIMULACION = 1000;
-unsigned long tiempoUltimaSimulacion = 0;
+// Control de Temporización No Bloqueante (Lectura y envío a 1 segundo / 1 Hz)
+const unsigned long INTERVALO_LECTURA = 1000;
+unsigned long tiempoUltimaLectura = 0;
 
 // Sensor de Temperatura DS18B20 (GPIO 16)
 const int pinDatos = 16;
@@ -140,10 +140,10 @@ void loop() {
     if (!client.connected()) reconectarMQTT();
     client.loop();
 
-    // Temporizador no bloqueante: simulación y despacho cada 1000 ms (1 Hz)
+    // Temporizador no bloqueante: lectura de sensores y despacho cada 1000 ms (1 Hz)
     unsigned long tiempoActual = millis();
-    if (tiempoActual - tiempoUltimaSimulacion >= INTERVALO_SIMULACION) {
-        tiempoUltimaSimulacion = tiempoActual;
+    if (tiempoActual - tiempoUltimaLectura >= INTERVALO_LECTURA) {
+        tiempoUltimaLectura = tiempoActual;
 
         // Lectura real del sensor de temperatura DS18B20
         sensors.requestTemperatures();
