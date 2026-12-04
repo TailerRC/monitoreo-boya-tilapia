@@ -81,9 +81,9 @@
         activeTab: 'temp',
         socket: null,
         metrics: {
-            water_temp: 27.1,
-            ph: 6.67,
-            ambient_hum: 69.2
+            water_temp: 0,
+            ph: 0,
+            ambient_hum: 0
         }
     };
 
