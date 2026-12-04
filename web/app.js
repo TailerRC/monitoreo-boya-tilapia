@@ -68,7 +68,7 @@
             unit: 'pH'
         },
         ambient_hum: {
-            optimalMin: 10.0,
+            optimalMin: 0.0,
             optimalMax: 70.0,   // Menor a 70% HR garantiza estanqueidad sin condensación
             cautionMin: 0.0,
             cautionMax: 85.0,
@@ -137,7 +137,7 @@
         if (value >= threshold.optimalMin && value <= threshold.optimalMax) {
             return {
                 status: 'optimal',
-                label: key === 'ambient_hum' ? 'Estanco' : 'Óptimo',
+                label: key === 'ambient_hum' ? 'Humedad Normal' : 'Óptimo',
                 badgeClass: 'badge-success'
             };
         } else if (value >= threshold.cautionMin && value <= threshold.cautionMax) {
